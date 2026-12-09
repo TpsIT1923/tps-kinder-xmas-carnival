@@ -13,6 +13,10 @@
       --muted: #6e6256;
       --green: #1d5340;
       --red: #9c1f1c;
+      --gf: #1d5340;
+      --hall: #8a5a16;
+      --room: #1c5c66;
+      --inno: #7a3044;
       --line: #e0d3bf;
       --serif: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       --sans: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
@@ -164,25 +168,51 @@
       text-underline-offset: 3px;
     }
 
+    .rule {
+      margin: 0;
+      padding: 8px 14px;
+      background: #9c1f1c;
+      color: #fffaf3;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
     .top {
       position: sticky;
       top: 0;
       z-index: 5;
       background: var(--paper);
       border-bottom: 1px solid var(--line);
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      padding: 0 0 10px;
     }
-    .top-row { display: flex; align-items: center; gap: 10px; }
+    .top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 0;
+    }
     .top-logo { width: 36px; height: 38px; object-fit: contain; }
     .top-school { font-size: 12px; letter-spacing: 0.14em; color: var(--green); }
     .top-name { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
     .count-box { margin-left: auto; text-align: right; line-height: 1; }
     .count-box b { font-family: var(--serif); font-size: 28px; color: var(--red); font-weight: 700; }
     .count-box span { color: var(--muted); font-size: 13px; }
-    .dots { display: flex; gap: 5px; margin-top: 8px; }
-    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #e3d6c2; display: block; }
-    .dots i.on { background: var(--red); }
+    .dots { display: flex; gap: 5px; margin: 8px 16px 0; }
+    .dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--wash, #e3d6c2);
+      box-shadow: inset 0 0 0 1.5px var(--tone, transparent);
+      display: block;
+    }
+    .dots i.on { background: var(--tone, var(--red)); box-shadow: none; }
 
+    .tone-gf { --tone: var(--gf); --wash: #e7f1eb; }
+    .tone-hall { --tone: var(--hall); --wash: #f6efe2; }
+    .tone-room { --tone: var(--room); --wash: #e6f2f3; }
+    .tone-inno { --tone: var(--inno); --wash: #f6eaee; }
     .floor {
       display: flex;
       justify-content: space-between;
@@ -192,7 +222,7 @@
       font-family: var(--serif);
       font-size: 16px;
       font-weight: 700;
-      color: var(--green);
+      color: var(--tone, var(--green));
     }
     .floor em { font-style: normal; color: var(--muted); font-family: var(--sans); font-size: 12px; font-weight: 500; }
     .row {
@@ -200,25 +230,27 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 16px;
+      padding: 13px 16px 13px 14px;
       border: 0;
       border-bottom: 1px solid var(--line);
-      background: transparent;
+      background: var(--wash, transparent);
+      box-shadow: inset 4px 0 0 var(--tone, transparent);
       text-align: left;
       color: inherit;
       min-height: 72px;
     }
-    .row:active { background: rgba(29, 83, 64, 0.05); }
-    .booth-logo {
-      width: 52px;
-      height: 52px;
+    .row:active { filter: brightness(0.97); }
+    .booth-logo, .sheet-logo {
       flex: none;
       border-radius: 50%;
       object-fit: cover;
       background: #fff;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tone, var(--line));
     }
+    .booth-logo { width: 52px; height: 52px; }
+    .sheet-logo { width: 68px; height: 68px; margin-top: 4px; }
     .row-text { flex: 1; min-width: 0; }
-    .kicker { display: block; color: var(--green); font-size: 12px; letter-spacing: 0.03em; }
+    .kicker { display: block; color: var(--tone, var(--green)); font-size: 12px; letter-spacing: 0.03em; }
     .name { display: block; margin-top: 2px; font-size: 18px; line-height: 1.35; font-weight: 600; }
     .ghost {
       width: 48px;
@@ -291,9 +323,10 @@
       background: #d9cdb8;
       margin: 10px auto 0;
     }
-    .sheet-top { display: flex; align-items: flex-start; gap: 8px; }
-    .sheet h2 { margin: 8px 0 0; font-family: var(--serif); font-size: 26px; line-height: 1.25; font-weight: 700; }
-    .place { margin: 6px 0 0; color: var(--green); font-size: 14px; }
+    .sheet-top { display: flex; align-items: flex-start; gap: 12px; }
+    .sheet-copy { flex: 1; min-width: 0; }
+    .sheet h2 { margin: 4px 0 0; font-family: var(--serif); font-size: 22px; line-height: 1.3; font-weight: 700; }
+    .place { margin: 6px 0 0; color: var(--tone, var(--green)); font-size: 14px; }
     .close {
       margin-left: auto;
       width: 44px;
@@ -375,6 +408,33 @@
     .done-item .bell { width: 40px; height: 40px; }
     .done-item span { font-size: 14px; line-height: 1.3; }
     .photo-note { margin: 16px 0 12px; font-size: 15px; }
+    #reward {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(18, 28, 22, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+    .reward-card {
+      width: min(400px, 100%);
+      background: #f7f3ea;
+      border-radius: 16px;
+      padding: 24px 18px 16px;
+      text-align: center;
+    }
+    .reward-card h2 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--red);
+    }
+    .reward-card p {
+      margin: 12px 0 18px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
   </style>
 </head>
 <body>
@@ -401,6 +461,7 @@
 
     <section id="booklet" hidden>
       <header class="top">
+        <p class="rule">最少須集齊 8 個印章，才可前往 G/F 玩籃球機，或換領扭蛋一次。</p>
         <div class="top-row">
           <img class="top-logo" src="images/logo.png" alt="">
           <div>
@@ -422,7 +483,8 @@
     <div class="handle"></div>
     <div class="sheet-scroll">
       <div class="sheet-top">
-        <div>
+        <img class="sheet-logo" id="sheet-logo" alt="" hidden>
+        <div class="sheet-copy">
           <p class="place" id="sheet-place"></p>
           <h2 id="sheet-title"></h2>
         </div>
@@ -451,8 +513,18 @@
     </div>
   </div>
 
+  <div id="reward" hidden>
+    <div class="reward-card" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+      <h2 id="reward-title">恭喜</h2>
+      <p>你已集齊 8 個印章，可以前往 G/F 玩籃球機，或換領扭蛋一次。</p>
+      <button type="button" class="go" id="reward-close">繼續旅程</button>
+    </div>
+  </div>
+
   <script>
     var KEY = "tps-xmas-stamps-20261212-v2";
+    var REWARD_KEY = "tps-xmas-reward-20261212";
+    var REWARD_AT = 8;
     var stations = [
       { id: "cn", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "中文攤位", title: "正向聖誕樹", logo: "images/booths/cn.png", mark: "中", tilt: "-8deg", code: "27", steps: ["抽取一張詞語卡，與家長一同讀出詞語，並說出這個詞適合用在甚麼時候。"] },
       { id: "en", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "英文攤位", title: "Super Sports!", logo: "images/booths/en.png", mark: "英", tilt: "6deg", code: "41", steps: ["把豆袋投到字板上，讀出該字，並做出相應動作。"] },
@@ -469,11 +541,19 @@
       { id: "cannon", floor: "3f", floorLabel: "三樓", place: "三樓 InnoSpace", kicker: "InnoSpace", title: "空氣炮神射手", logo: "images/booths/cannon.png", mark: "炮", tilt: "-4deg", code: "67", steps: ["每人有兩次機會，利用小型空氣炮射向挑戰卡。"] }
     ];
 
-    var floors = [
-      { id: "gf", label: "地下 · 有蓋操場" },
-      { id: "2f", label: "二樓 · 小禮堂" },
-      { id: "3f", label: "三樓" }
+    var places = [
+      { tone: "gf", label: "地下 · 有蓋操場" },
+      { tone: "hall", label: "二樓 · 小禮堂" },
+      { tone: "room", label: "三樓 · 英文室" },
+      { tone: "inno", label: "三樓 · InnoSpace" }
     ];
+
+    function toneOf(s) {
+      if (s.id === "bites") return "room";
+      if (s.floor === "3f") return "inno";
+      if (s.floor === "2f") return "hall";
+      return "gf";
+    }
 
     var done = load();
     var currentId = null;
@@ -525,19 +605,19 @@
       document.getElementById("count").textContent = String(done.size);
       document.getElementById("total").textContent = " / " + stations.length;
       document.getElementById("dots").innerHTML = stations.map(function (s) {
-        return '<i class="' + (done.has(s.id) ? "on" : "") + '"></i>';
+        return '<i class="tone-' + toneOf(s) + (done.has(s.id) ? " on" : "") + '"></i>';
       }).join("");
 
       var html = "";
-      floors.forEach(function (floor) {
-        var items = stations.filter(function (s) { return s.floor === floor.id; });
-        html += '<h2 class="floor">' + floor.label + '<em>' + items.length + ' 個</em></h2>';
+      places.forEach(function (place) {
+        var items = stations.filter(function (s) { return toneOf(s) === place.tone; });
+        html += '<h2 class="floor tone-' + place.tone + '">' + place.label + '<em>' + items.length + ' 個</em></h2>';
         items.forEach(function (s) {
           var stamp = done.has(s.id)
             ? '<img class="bell' + (justStamped === s.id ? " pop" : "") + '" src="images/bell.png" alt="已完成">'
             : '<span class="ghost">印</span>';
           var logo = s.logo ? '<img class="booth-logo" src="' + s.logo + '" alt="">' : "";
-          html += '<button type="button" class="row" data-id="' + s.id + '">' +
+          html += '<button type="button" class="row tone-' + place.tone + '" data-id="' + s.id + '">' +
             logo +
             '<span class="row-text"><span class="kicker">' + s.kicker + '</span><span class="name">' + s.title + "</span></span>" +
             stamp + "</button>";
@@ -562,6 +642,19 @@
       var s = findStation(id);
       if (!s) return;
       currentId = id;
+      var tone = toneOf(s);
+      var sheet = document.getElementById("sheet");
+      sheet.classList.remove("tone-gf", "tone-hall", "tone-room", "tone-inno");
+      sheet.classList.add("tone-" + tone);
+      var logo = document.getElementById("sheet-logo");
+      if (s.logo) {
+        logo.src = s.logo;
+        logo.alt = s.title;
+        logo.hidden = false;
+      } else {
+        logo.hidden = true;
+        logo.removeAttribute("src");
+      }
       document.getElementById("sheet-place").textContent = s.place + " · " + s.kicker;
       document.getElementById("sheet-title").textContent = s.title;
       document.getElementById("sheet-steps").innerHTML = s.steps.map(function (step) {
@@ -595,10 +688,13 @@
         done.add(s.id);
         save();
         justStamped = s.id;
-        var finished = done.size === stations.length;
+        var count = done.size;
+        var finished = count === stations.length;
+        var reachedReward = count === REWARD_AT && localStorage.getItem(REWARD_KEY) !== "1";
         closeSheet();
         render();
         if (finished) openDone();
+        else if (reachedReward) openReward();
       } else {
         document.getElementById("err").textContent = "密碼不正確，請向攤位老師查詢後再試。";
         input.classList.remove("shake");
@@ -619,6 +715,17 @@
       document.getElementById("done").hidden = true;
       document.body.classList.remove("lock");
       showBook();
+    }
+
+    function openReward() {
+      localStorage.setItem(REWARD_KEY, "1");
+      document.getElementById("reward").hidden = false;
+      document.body.classList.add("lock");
+    }
+
+    function closeReward() {
+      document.getElementById("reward").hidden = true;
+      document.body.classList.remove("lock");
     }
 
     function liftSheet() {
@@ -649,10 +756,12 @@
       event.target.value = event.target.value.replace(/\D/g, "").slice(0, 2);
     });
     document.getElementById("done-back").addEventListener("click", closeDone);
+    document.getElementById("reward-close").addEventListener("click", closeReward);
     document.getElementById("reset").addEventListener("click", function () {
       if (!confirm("確定清除這部手機上的全部印章？")) return;
       done = new Set();
       justStamped = null;
+      localStorage.removeItem(REWARD_KEY);
       save();
       render();
       document.getElementById("cover").hidden = false;
