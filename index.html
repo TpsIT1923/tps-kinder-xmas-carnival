@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4efe4">
+  <title>太古小學幼稚園聖誕嘉年華</title>
+  <style>
+    :root {
+      --paper: #f4efe4;
+      --ink: #241c16;
+      --muted: #6e6256;
+      --green: #1d5340;
+      --red: #9c1f1c;
+      --line: #e0d3bf;
+      --serif: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --sans: "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: #123328;
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input { font-family: inherit; }
+    button { touch-action: manipulation; }
+    .book {
+      width: min(480px, 100%);
+      min-height: 100svh;
+      margin: 0 auto;
+      background: var(--paper);
+    }
+    body.lock { overflow: hidden; }
+
+    #cover {
+      height: 100svh;
+      max-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      position: relative;
+      flex: 0 0 clamp(84px, 15svh, 120px);
+      height: auto;
+      background: #d5e2ea url("images/school.jpg") center 72% / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 46px;
+      background: linear-gradient(to bottom, rgba(244, 239, 228, 0), var(--paper));
+    }
+    .cover-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px calc(8px + env(safe-area-inset-bottom));
+    }
+    .cover-actions { flex: none; margin-top: 4px; padding-top: 4px; }
+    .logo {
+      position: relative;
+      z-index: 1;
+      width: 52px;
+      height: 56px;
+      object-fit: contain;
+      display: block;
+      margin: -24px auto 0;
+      flex: none;
+    }
+    .school-word {
+      display: block;
+      flex: none;
+      width: min(100%, 380px);
+      max-height: 14svh;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .cover-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+    .mascot-slot {
+      flex: 0 1 17svh;
+      min-height: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .eyebrow {
+      margin: 0;
+      color: var(--green);
+      font-size: 14px;
+      letter-spacing: 0.18em;
+    }
+    .title-art {
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: 92%;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+    .when {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .mascot {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+    }
+    .go, .sheet-go, .done-back {
+      appearance: none;
+      border: 0;
+      background: var(--green);
+      color: #f6f1e6;
+      min-height: 52px;
+      border-radius: 12px;
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .go { width: 100%; margin-top: 0; min-height: 46px; }
+    .go:active, .sheet-go:active, .done-back:active { transform: translateY(1px); }
+    .hint, .saved {
+      margin: 4px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .text-btn {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--green);
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+    }
+    .top-row { display: flex; align-items: center; gap: 10px; }
+    .top-logo { width: 36px; height: 38px; object-fit: contain; }
+    .top-school { font-size: 12px; letter-spacing: 0.14em; color: var(--green); }
+    .top-name { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
+    .count-box { margin-left: auto; text-align: right; line-height: 1; }
+    .count-box b { font-family: var(--serif); font-size: 28px; color: var(--red); font-weight: 700; }
+    .count-box span { color: var(--muted); font-size: 13px; }
+    .dots { display: flex; gap: 5px; margin-top: 8px; }
+    .dots i { width: 8px; height: 8px; border-radius: 50%; background: #e3d6c2; display: block; }
+    .dots i.on { background: var(--red); }
+
+    .floor {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0;
+      padding: 18px 16px 6px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .floor em { font-style: normal; color: var(--muted); font-family: var(--sans); font-size: 12px; font-weight: 500; }
+    .row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      color: inherit;
+      min-height: 72px;
+    }
+    .row:active { background: rgba(29, 83, 64, 0.05); }
+    .booth-logo {
+      width: 52px;
+      height: 52px;
+      flex: none;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+    .row-text { flex: 1; min-width: 0; }
+    .kicker { display: block; color: var(--green); font-size: 12px; letter-spacing: 0.03em; }
+    .name { display: block; margin-top: 2px; font-size: 18px; line-height: 1.35; font-weight: 600; }
+    .ghost {
+      width: 48px;
+      height: 48px;
+      flex: none;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1.5px dashed #c3b49c;
+      color: #a89880;
+      font-size: 13px;
+    }
+    .bell {
+      width: 48px;
+      height: 48px;
+      flex: none;
+      object-fit: contain;
+    }
+    .bell.pop { animation: pop 0.35s ease; }
+    @keyframes pop {
+      0% { transform: scale(0.45); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .foot {
+      margin: 22px 20px 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .reset {
+      display: block;
+      width: calc(100% - 32px);
+      margin: 4px auto calc(20px + env(safe-area-inset-bottom));
+      min-height: 44px;
+      border: 0;
+      background: transparent;
+      color: #8a7b6b;
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 28, 22, 0.48);
+      z-index: 20;
+    }
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(480px, 100%);
+      max-height: 92dvh;
+      background: #f7f3ea;
+      border-radius: 18px 18px 0 0;
+      z-index: 21;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.16);
+    }
+    .sheet-scroll { overflow: auto; padding: 8px 20px 8px; }
+    .handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 4px;
+      background: #d9cdb8;
+      margin: 10px auto 0;
+    }
+    .sheet-top { display: flex; align-items: flex-start; gap: 8px; }
+    .sheet h2 { margin: 8px 0 0; font-family: var(--serif); font-size: 26px; line-height: 1.25; font-weight: 700; }
+    .place { margin: 6px 0 0; color: var(--green); font-size: 14px; }
+    .close {
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 26px;
+      line-height: 1;
+      flex: none;
+    }
+    .steps { margin: 14px 0 8px; padding: 0; }
+    .steps p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; }
+    .stamped-note {
+      margin: 8px 0 16px;
+      color: var(--red);
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+    .sheet-action {
+      border-top: 1px solid var(--line);
+      padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+      background: #f7f3ea;
+    }
+    .sheet-action label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    #code {
+      width: 100%;
+      height: 64px;
+      border: 1.5px solid #d5c8b2;
+      border-radius: 12px;
+      background: #fffdf8;
+      color: var(--ink);
+      font-size: 34px;
+      text-align: center;
+      letter-spacing: 0.28em;
+      padding-left: 0.28em;
+    }
+    #code:focus { outline: 2px solid var(--green); border-color: var(--green); }
+    #code.shake { animation: shake 0.28s linear; }
+    @keyframes shake {
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .err { min-height: 1.3em; margin: 8px 0; color: var(--red); font-size: 14px; text-align: center; }
+    .sheet-go { width: 100%; }
+
+    #done {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: var(--paper);
+      overflow: auto;
+    }
+    .done-inner {
+      width: min(480px, 100%);
+      margin: 0 auto;
+      padding: calc(24px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+    .done-logo { width: 64px; height: 68px; object-fit: contain; }
+    .done-inner h2 {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--red);
+      letter-spacing: 0.08em;
+    }
+    .done-event { margin: 6px 0 0; font-size: 16px; }
+    .done-mascot { width: min(100%, 340px); max-height: 132px; object-fit: contain; height: auto; margin-top: 4px; }
+    .done-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .done-item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .done-item .bell { width: 40px; height: 40px; }
+    .done-item span { font-size: 14px; line-height: 1.3; }
+    .photo-note { margin: 16px 0 12px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="book">
+    <section id="cover">
+      <div class="hero" role="img" aria-label="飄雪的校園與聖誕樹"></div>
+      <div class="cover-body">
+        <img class="logo" src="images/logo.png" alt="太古小學校徽">
+        <img class="school-word" src="images/school-word.png" alt="太古小學">
+        <div class="cover-main">
+          <img class="title-art" src="images/title.png" alt="幼稚園聖誕嘉年華">
+        </div>
+        <div class="mascot-slot">
+          <img class="mascot" src="images/students.png" alt="">
+        </div>
+        <div class="cover-actions">
+          <button type="button" class="go" id="start">開始旅程</button>
+          <button type="button" class="text-btn" id="open-book" hidden>返回印章冊</button>
+          <p class="hint" id="cover-hint">完成攤位活動後，向老師領取兩位數字密碼。</p>
+          <p class="saved" id="cover-saved" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booklet" hidden>
+      <header class="top">
+        <div class="top-row">
+          <img class="top-logo" src="images/logo.png" alt="">
+          <div>
+            <div class="top-school">太古小學</div>
+            <div class="top-name">聖誕嘉年華印章</div>
+          </div>
+          <div class="count-box"><b id="count">0</b><span id="total"> / 13</span></div>
+        </div>
+        <div class="dots" id="dots"></div>
+      </header>
+      <div id="list"></div>
+      <p class="foot">印章只儲存在這部手機。更換手機或使用私密瀏覽，便須重新蓋印。</p>
+      <button type="button" class="reset" id="reset">清除這部手機的印章</button>
+    </section>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="handle"></div>
+    <div class="sheet-scroll">
+      <div class="sheet-top">
+        <div>
+          <p class="place" id="sheet-place"></p>
+          <h2 id="sheet-title"></h2>
+        </div>
+        <button type="button" class="close" id="close" aria-label="關閉">×</button>
+      </div>
+      <div class="steps" id="sheet-steps"></div>
+      <p class="stamped-note" id="sheet-done" hidden>此印章已經蓋上。</p>
+    </div>
+    <form class="sheet-action" id="stamp-form">
+      <label for="code">請向攤位老師領取密碼</label>
+      <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="兩位數字密碼">
+      <p class="err" id="err"></p>
+      <button type="submit" class="sheet-go">蓋印</button>
+    </form>
+  </div>
+
+  <div id="done" hidden>
+    <div class="done-inner">
+      <img class="done-logo" src="images/logo.png" alt="太古小學校徽">
+      <h2>印章集齊</h2>
+      <p class="done-event">幼稚園聖誕嘉年華<br>2026年12月12日</p>
+      <img class="done-mascot" src="images/students.png" alt="">
+      <div class="done-grid" id="done-grid"></div>
+      <p class="photo-note">請拍下此畫面。</p>
+      <button type="button" class="done-back" id="done-back">返回印章冊</button>
+    </div>
+  </div>
+
+  <script>
+    var KEY = "tps-xmas-stamps-20261212-v2";
+    var stations = [
+      { id: "cn", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "中文攤位", title: "正向聖誕樹", logo: "images/booths/cn.png", mark: "中", tilt: "-8deg", code: "27", steps: ["抽取一張詞語卡，與家長一同讀出詞語，並說出這個詞適合用在甚麼時候。"] },
+      { id: "en", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "英文攤位", title: "Super Sports!", logo: "images/booths/en.png", mark: "英", tilt: "6deg", code: "41", steps: ["把豆袋投到字板上，讀出該字，並做出相應動作。"] },
+      { id: "math", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "數學攤位", title: "拼出好心情", logo: "images/booths/math.png", mark: "數", tilt: "-4deg", code: "63", steps: ["按照圖樣以七巧板拼出圖形。拼合完成後，會出現一張正向情緒卡。"] },
+      { id: "hum", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "人文攤位", title: "「太」幸福香包", logo: "images/booths/hum.png", mark: "香", tilt: "5deg", code: "18", steps: ["在香料盒中挑選香料，用夾子放進香包。兩個家庭可以同時進行。"] },
+      { id: "music", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "音樂攤位", title: "聖誕健康律動樂", logo: "images/booths/music.png", mark: "樂", tilt: "-6deg", code: "52", steps: ["以釣魚方式抽出兩張節奏卡，跟着節奏讀出，或用敲擊樂器敲出，再跟着跳舞毯跳舞。"] },
+      { id: "lib", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "圖書攤位", title: "聖誕小精靈運送圖書", logo: "images/booths/lib.png", mark: "書", tilt: "3deg", code: "36", steps: ["聽完故事後，戴上面具或把小禮物放在頭頂，沿地上指示把圖書送到終點。", "禮物掉下便拾起，然後繼續。最後把禮物放在聖誕樹下，擺出一個開心姿勢，維持 3 秒。"] },
+      { id: "pe", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "體育攤位", title: "動動身體舒身心", logo: "images/booths/pe.png", mark: "動", tilt: "-3deg", code: "74", steps: ["完成老師設置的障礙，然後說說做運動是否感到開心。"] },
+      { id: "pth", floor: "gf", floorLabel: "地下 · 有蓋操場", place: "地下有蓋操場", kicker: "普通話攤位", title: "聖誕健康神射手", logo: "images/booths/pth.png", mark: "普", tilt: "7deg", code: "85", steps: ["以三支弓箭射向詞卡，再用普通話讀出相應短語，例如早起、刷牙、運動、早睡、蔬菜、水果。"] },
+      { id: "summer", floor: "2f", floorLabel: "二樓 · 小禮堂", place: "二樓小禮堂", kicker: "暑期自學計劃", title: "生物多樣性", logo: "images/booths/summer.png", mark: "夏", tilt: "-7deg", code: "29", steps: ["聆聽老師介紹暑期自學計劃，並參觀同學的作品。"] },
+      { id: "food", floor: "2f", floorLabel: "二樓 · 小禮堂", place: "二樓小禮堂", kicker: "「太」惜食", title: "健康食物分類大挑戰", logo: "images/booths/food.png", mark: "食", tilt: "4deg", code: "46", steps: ["聆聽老師講解有益和無益的食物，然後把食物分類。"] },
+      { id: "bites", floor: "3f", floorLabel: "三樓", place: "三樓英文室", kicker: "英文室", title: "‘Tai’ Good Bites", logo: "images/booths/bites.png", mark: "牙", tilt: "-5deg", code: "93", steps: ["說出食物的英文名稱。把健康食物放上潔淨的牙齒，把不健康的食物放上污漬牙齒。"] },
+      { id: "marty", floor: "3f", floorLabel: "三樓", place: "三樓 InnoSpace", kicker: "InnoSpace", title: "Marty 奔走大冒險", logo: "images/booths/marty.png", mark: "機", tilt: "6deg", code: "58", steps: ["抽出聖誕圖卡，控制 Marty 機械人繞過障礙，到達終點。"] },
+      { id: "cannon", floor: "3f", floorLabel: "三樓", place: "三樓 InnoSpace", kicker: "InnoSpace", title: "空氣炮神射手", logo: "images/booths/cannon.png", mark: "炮", tilt: "-4deg", code: "67", steps: ["每人有兩次機會，利用小型空氣炮射向挑戰卡。"] }
+    ];
+
+    var floors = [
+      { id: "gf", label: "地下 · 有蓋操場" },
+      { id: "2f", label: "二樓 · 小禮堂" },
+      { id: "3f", label: "三樓" }
+    ];
+
+    var done = load();
+    var currentId = null;
+    var justStamped = null;
+
+    function load() {
+      try {
+        var raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+        return new Set(raw);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(Array.from(done)));
+    }
+
+    function findStation(id) {
+      for (var i = 0; i < stations.length; i++) {
+        if (stations[i].id === id) return stations[i];
+      }
+      return null;
+    }
+
+    function updateCover() {
+      var n = done.size;
+      var start = document.getElementById("start");
+      var openBook = document.getElementById("open-book");
+      var saved = document.getElementById("cover-saved");
+      if (n === 0) {
+        start.textContent = "開始旅程";
+        openBook.hidden = true;
+        saved.hidden = true;
+      } else if (n === stations.length) {
+        start.textContent = "查看通關畫面";
+        openBook.hidden = false;
+        saved.hidden = false;
+        saved.textContent = stations.length + " 個印章已經集齊。";
+      } else {
+        start.textContent = "繼續旅程";
+        openBook.hidden = true;
+        saved.hidden = false;
+        saved.textContent = "此手機已蓋 " + n + " / " + stations.length + "。";
+      }
+    }
+
+    function render() {
+      document.getElementById("count").textContent = String(done.size);
+      document.getElementById("total").textContent = " / " + stations.length;
+      document.getElementById("dots").innerHTML = stations.map(function (s) {
+        return '<i class="' + (done.has(s.id) ? "on" : "") + '"></i>';
+      }).join("");
+
+      var html = "";
+      floors.forEach(function (floor) {
+        var items = stations.filter(function (s) { return s.floor === floor.id; });
+        html += '<h2 class="floor">' + floor.label + '<em>' + items.length + ' 個</em></h2>';
+        items.forEach(function (s) {
+          var stamp = done.has(s.id)
+            ? '<img class="bell' + (justStamped === s.id ? " pop" : "") + '" src="images/bell.png" alt="已完成">'
+            : '<span class="ghost">印</span>';
+          var logo = s.logo ? '<img class="booth-logo" src="' + s.logo + '" alt="">' : "";
+          html += '<button type="button" class="row" data-id="' + s.id + '">' +
+            logo +
+            '<span class="row-text"><span class="kicker">' + s.kicker + '</span><span class="name">' + s.title + "</span></span>" +
+            stamp + "</button>";
+        });
+      });
+      document.getElementById("list").innerHTML = html;
+      updateCover();
+
+      var grid = stations.map(function (s) {
+        return '<div class="done-item"><img class="bell" src="images/bell.png" alt=""><span>' + s.title + "</span></div>";
+      }).join("");
+      document.getElementById("done-grid").innerHTML = grid;
+    }
+
+    function showBook() {
+      document.getElementById("cover").hidden = true;
+      document.getElementById("booklet").hidden = false;
+      window.scrollTo(0, 0);
+    }
+
+    function openSheet(id) {
+      var s = findStation(id);
+      if (!s) return;
+      currentId = id;
+      document.getElementById("sheet-place").textContent = s.place + " · " + s.kicker;
+      document.getElementById("sheet-title").textContent = s.title;
+      document.getElementById("sheet-steps").innerHTML = s.steps.map(function (step) {
+        return "<p>" + step + "</p>";
+      }).join("");
+      var stamped = done.has(id);
+      document.getElementById("sheet-done").hidden = !stamped;
+      document.getElementById("stamp-form").hidden = stamped;
+      document.getElementById("code").value = "";
+      document.getElementById("err").textContent = "";
+      document.getElementById("scrim").hidden = false;
+      document.getElementById("sheet").hidden = false;
+      document.body.classList.add("lock");
+      if (!stamped) document.getElementById("code").focus();
+    }
+
+    function closeSheet() {
+      currentId = null;
+      document.getElementById("scrim").hidden = true;
+      document.getElementById("sheet").hidden = true;
+      document.getElementById("sheet").style.bottom = "0px";
+      document.body.classList.remove("lock");
+    }
+
+    function submitCode() {
+      var s = findStation(currentId);
+      var input = document.getElementById("code");
+      var value = input.value.replace(/\D/g, "");
+      if (!s) return;
+      if (value === s.code) {
+        done.add(s.id);
+        save();
+        justStamped = s.id;
+        var finished = done.size === stations.length;
+        closeSheet();
+        render();
+        if (finished) openDone();
+      } else {
+        document.getElementById("err").textContent = "密碼不正確，請向攤位老師查詢後再試。";
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+        input.focus();
+      }
+    }
+
+    function openDone() {
+      closeSheet();
+      document.getElementById("done").hidden = false;
+      document.body.classList.add("lock");
+      window.scrollTo(0, 0);
+    }
+
+    function closeDone() {
+      document.getElementById("done").hidden = true;
+      document.body.classList.remove("lock");
+      showBook();
+    }
+
+    function liftSheet() {
+      var vv = window.visualViewport;
+      var sheet = document.getElementById("sheet");
+      if (!vv || sheet.hidden) return;
+      var inset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      sheet.style.bottom = inset + "px";
+    }
+
+    document.getElementById("start").addEventListener("click", function () {
+      if (done.size === stations.length) openDone();
+      else showBook();
+    });
+    document.getElementById("open-book").addEventListener("click", showBook);
+    document.getElementById("list").addEventListener("click", function (event) {
+      var row = event.target.closest(".row");
+      if (!row) return;
+      openSheet(row.getAttribute("data-id"));
+    });
+    document.getElementById("close").addEventListener("click", closeSheet);
+    document.getElementById("scrim").addEventListener("click", closeSheet);
+    document.getElementById("stamp-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitCode();
+    });
+    document.getElementById("code").addEventListener("input", function (event) {
+      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 2);
+    });
+    document.getElementById("done-back").addEventListener("click", closeDone);
+    document.getElementById("reset").addEventListener("click", function () {
+      if (!confirm("確定清除這部手機上的全部印章？")) return;
+      done = new Set();
+      justStamped = null;
+      save();
+      render();
+      document.getElementById("cover").hidden = false;
+      document.getElementById("booklet").hidden = true;
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", liftSheet);
+      window.visualViewport.addEventListener("scroll", liftSheet);
+    }
+
+    render();
+  </script>
+</body>
+</html>
